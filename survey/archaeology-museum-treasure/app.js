@@ -3,6 +3,28 @@
  * Handles user interaction for Chinese Archaeology Museum treasure identification quiz
  */
 
+// === 转化漏斗埋点（复用后端现成的 /api/track，带渠道归因）===
+// 快手视频挂卡进来的链接可带 ?channel=<视频id>&utm_source=ks，用于归因哪条视频带来流量
+const _trackParams = new URLSearchParams(window.location.search);
+const TRACK_API = 'https://letmetry.cn/api/track';
+const TRACK_BASE = {
+    appId: 'pl.museum.archaeology-treasure',
+    channel: _trackParams.get('channel') || _trackParams.get('utm_source') || null,
+    utm_source: _trackParams.get('utm_source') || null,
+    utm_campaign: _trackParams.get('utm_campaign') || null,
+    landing_path: window.location.pathname
+};
+function trackFunnel(event, data) {
+    try {
+        fetch(TRACK_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({}, TRACK_BASE, { event: event }, data || {})),
+            keepalive: true
+        }).catch(function () {});
+    } catch (e) {}
+}
+
 /**
  * Configuration object for the survey
  */
@@ -39,6 +61,7 @@ let allTreasures = [];
 async function initializeApp() {
     try {
         checkUrlParameters();
+        trackFunnel('page_load');
         await loadMuseumData();
         setupPageContent();
         handleResultDisplay();
@@ -350,6 +373,7 @@ function selectTreasure(index) {
     try {
         // Process the vote
         processVote(selectedTreasure.name, selectedTreasure.isCorrect);
+        trackFunnel('quiz_start', { choice: selectedTreasure.name, correct: selectedTreasure.isCorrect });
 
         // Hide current question
         const currentQuestionElement = document.getElementById('question1');
@@ -418,6 +442,7 @@ document.addEventListener('DOMContentLoaded', initializeApp);
  * Shows advertisement before displaying results
  */
 function showAd() {
+    trackFunnel('quiz_complete');
     if (typeof ks !== 'undefined' && ks.navigateTo) {
         ks.navigateTo({
             url: "/pages/rewardedWebview/rewardedWebview?target=survey/archaeology-museum-treasure&flow=rewarded",
