@@ -6,11 +6,33 @@
 
 ## 一、这条产品线是什么
 
-**museumcheck.cn** 是一个亲子博物馆观察 / 打卡工具，核心飞轮：
+**museumcheck.cn** 是一个亲子博物馆观察 / 打卡工具。产品有两条飞轮，缺一不可——做任何产品矫正时**必须同时保住两条**，不得只做体验飞轮而把赚钱飞轮弄丢（Owner 2026-11-18 明确强调）。
+
+**体验飞轮（原有）：**
 
 ```
 博物馆查询（等级 / 镇馆之宝）→ 生成打卡任务 → 现场打卡上传照片 → 成就海报
 ```
+
+**赚钱飞轮（2026-11-18 矫正确定）：** 不另起炉灶，把已散落各处的收钱管道拼成闭环。钱从 Skill 变现环进入。
+
+```
+内容资产(馆数据/图库/MCP) → 免费体验拉新(站/小程序/免费Skill) → 付费Skill变现(4个Skill+微信X402+支付宝+快手) → 归属与履约(订单挂账号/退款/登录) → 数据反哺(收入计次看板→补内容→回拉新)
+```
+
+赚钱飞轮的各个环节，在仓库与后端里**大部分已存在**，不要重复造：
+
+- **内容资产（已有）**：`museums` / `museum_treasures`（含版权元数据）/ 28 张镇馆之宝图 / UGC `museum_photos` / `data/full_museum_registry.json`（7000+ 馆）/ MCP Server（`js/museum-mcp-server.js`）。付费 Skill 已在消费这些资产。
+- **免费拉新（已有）**：本站 + 微信/抖音/快手小程序 + 免费 Skill（`museum-level-free` / `museum-treasures-free`）+ 小红书分享（`js/share-to-xiaohongshu.js`）+ 快手达人分销（`devops/scripts/publish-kuaishou-task.js`）+ 二维码 + affiliate 渠道路由（代码在，`index.html` 中当前注释禁用）。
+- **付费变现（已有管道，但需修正定价）**：后端 `letmetry_web_service` 的 `skillhubPay.js`（微信 v3 + X402 402 付费墙）、4 个付费端点（`/skillhub/museum-level`、`museum-treasures`、`museum-checkin`、`show-me-the-pretty`）、`skillhub_pay_orders` 落库、支付宝积分套餐（`alipayPayment.js`）、快手支付通道（`payModule.js`，默认 mock）。
+- **数据反哺（已有看板）**：`/api/revenue/summary`（真实收入聚合）、`api_stats`（pay-per-call 事实源）、`/api/track`（渠道归因）、UGC 贡献返积分。
+
+**四个必须先补的断点（按优先级）：**
+
+1. **归属与履约**（最高）：付费订单 `skillhub_pay_orders` 完全匿名、无 `user_id`，权益换设备即丢；后端已有 `users` 表 + JWT（`authApi.js`）但没接到支付链。需给订单挂账号并提供退款 API。详见 `docs/architecture/IDENTITY_AND_LOGIN_STAGE1_DESIGN.md`。
+2. **定价可信**：付费 Skill 全是 1 分测试价（`app.js` / `skillhubPay.js` 里的 `*_PRICE_FEN`），且 `getSkillConfig()` 允许调用方自报 `amountFen`（1–10000 分）——启用可信价格目录，关掉自报价。
+3. **口径统一**：`wiki/FAQ.md` / README 对外仍称"完全免费、无付费、无广告"，与实际付费 Skill + 快手激励广告冲突；需改为"基础免费、进阶能力按次付费"。
+4. **快手支付落地**：`payModule.js` 默认 `PAY_MOCK_MODE`，订单存本地 `data/orders.json` 而非 MySQL；真实收款需显式关 mock 并迁移订单存储。
 
 - **前端站点**：museumcheck.cn（本仓库，页面型站点，GitHub Pages 部署）
 - **后端 API**：letmetry.cn（共用后端 letmetry_web_service，域名分离是刻意设计）
