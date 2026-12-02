@@ -19,6 +19,7 @@
         { action: 'quiz', icon: '🎓', text: '考一考', alwaysShow: true },
         { action: 'surveyIndex', icon: '🎯', text: '统一统', alwaysShow: true },
         { action: 'together', icon: '🤝', text: '同行探索', alwaysShow: true },
+        { action: 'emotionScene', icon: '🧠', text: '亲子情绪测一测', alwaysShow: true },
         { action: 'home', icon: '🏠', text: '返回主页', showOnSubPages: true }
     ];
 
@@ -71,6 +72,9 @@
                 break;
             case 'together':
                 window.location.href = getBasePath() + 'together.html';
+                break;
+            case 'emotionScene':
+                window.open('https://letmetryai.cn/common/emotion-scene?v=museum_hub', '_blank');
                 break;
             case 'eventWall':
                 window.open(getBasePath() + 'event-wall.html', '_blank');
