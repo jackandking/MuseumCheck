@@ -1,0 +1,331 @@
+/**
+ * China Space Quiz Styles
+ * 基于 archaeology-museum-treasure 样式适配：文字选项卡 + emoji hero（无外部图片依赖）
+ */
+
+/* Survey Container */
+.survey-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* Page Title */
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Hero Section */
+.space-hero {
+    text-align: center;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #0b1d51 0%, #1b3a8a 60%, #2c5fb8 100%);
+    border-radius: 12px;
+    padding: 25px 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.space-hero-emoji {
+    font-size: 3em;
+    line-height: 1.2;
+}
+
+.space-hero .museum-name {
+    margin-top: 10px;
+    font-size: 1.1em;
+    color: #dce8ff;
+    font-weight: 500;
+}
+
+/* Question Section */
+.question {
+    margin-bottom: 20px;
+}
+
+.question-text {
+    font-size: 1.2em;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+/* Options (文字卡) */
+.treasure-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.space-option {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border: 2px solid transparent;
+}
+
+.space-option:active {
+    transform: scale(0.98);
+}
+
+.space-option:hover {
+    box-shadow: 0 4px 12px rgba(44, 95, 184, 0.25);
+    border-color: #2c5fb8;
+}
+
+.space-option .treasure-name {
+    font-size: 1.05em;
+    color: #2c3e50;
+    margin: 0;
+    text-align: center;
+    line-height: 1.4;
+}
+
+.loading-text {
+    text-align: center;
+    color: #999;
+    padding: 20px 0;
+}
+
+.error-text {
+    text-align: center;
+    color: #e74c3c;
+    padding: 20px 0;
+}
+
+/* Result Section */
+.result {
+    display: none;
+}
+
+.result-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.result-header h2 {
+    color: #2c3e50;
+    font-size: 1.3em;
+    margin-bottom: 5px;
+}
+
+.result-subtitle {
+    color: #888;
+    font-size: 0.95em;
+}
+
+/* Chart */
+.chart-container {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 15px;
+}
+
+.horizontal-bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bar-row.correct-answer {
+    background: #f0f7ff;
+    border-radius: 8px;
+    padding: 6px;
+    margin: -6px;
+}
+
+.treasure-cell {
+    flex: 0 0 45%;
+    min-width: 0;
+}
+
+.result-treasure-name {
+    font-size: 0.92em;
+    color: #2c3e50;
+    line-height: 1.3;
+    word-break: break-all;
+    display: inline-block;
+}
+
+.correct-badge {
+    color: #27ae60;
+    font-size: 0.85em;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.bar-cell {
+    flex: 1;
+    min-width: 0;
+}
+
+.bar-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.horizontal-bar {
+    height: 14px;
+    background: #2c5fb8;
+    border-radius: 7px;
+    min-width: 4px;
+    transition: width 0.4s ease;
+}
+
+.correct-bar {
+    background: #27ae60;
+}
+
+.bar-stats {
+    font-size: 0.85em;
+    color: #666;
+    white-space: nowrap;
+}
+
+/* Answer Reveal */
+.answer-section {
+    margin-bottom: 15px;
+}
+
+.answer-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.answer-card h3 {
+    color: #2c3e50;
+    font-size: 1.15em;
+    margin: 0 0 12px 0;
+    text-align: center;
+}
+
+.answer-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.answer-emoji {
+    font-size: 2.4em;
+    line-height: 1;
+}
+
+.answer-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.answer-name {
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 1.05em;
+    margin-bottom: 8px;
+}
+
+.answer-desc {
+    color: #555;
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.fun-fact-card .answer-card {
+    background: linear-gradient(135deg, #fff8e1 0%, #ffffff 100%);
+}
+
+/* Statistics */
+.stats-section {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stats-grid {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.stat-card {
+    flex: 1;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.stat-card.highlight {
+    background: #eafaf1;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #2c5fb8;
+}
+
+.stat-card.highlight .stat-number {
+    color: #27ae60;
+}
+
+.stat-label {
+    font-size: 0.85em;
+    color: #888;
+}
+
+.stats-timestamp {
+    text-align: center;
+    color: #aaa;
+    font-size: 0.8em;
+    margin: 0;
+}
+
+/* Show Result Button */
+.show-result-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background: #2c5fb8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* More Link */
+.more {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.more a {
+    color: #2c5fb8;
+    text-decoration: none;
+    font-size: 0.95em;
+}
