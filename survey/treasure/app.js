@@ -457,12 +457,13 @@ document.addEventListener('DOMContentLoaded', initializeApp);
  */
 function showAd() {
     if (typeof ks !== 'undefined' && ks.navigateTo) {
-        // Pass museum param through ad flow so results load the right museum
-        const museumParam = surveyConfig.museumId !== 'beijing-capital-museum'
-            ? `&museum=${encodeURIComponent(surveyConfig.museumId)}`
-            : '';
+        // museum 必须属于 target 自己的查询串（?museum=），不能是 rewardedWebview 的兄弟参数。
+        // 否则 options.target 会退化成 survey/treasure，广告后 webview 落到默认的首都博物馆。
+        const target = surveyConfig.museumId === 'beijing-capital-museum'
+            ? 'survey/treasure'
+            : `survey/treasure?museum=${encodeURIComponent(surveyConfig.museumId)}`;
         ks.navigateTo({
-            url: `/pages/rewardedWebview/rewardedWebview?target=survey/treasure${museumParam}&flow=rewarded`,
+            url: `/pages/rewardedWebview/rewardedWebview?target=${target}&flow=rewarded`,
         });
     } else {
         // Fallback for web browser - show results directly
