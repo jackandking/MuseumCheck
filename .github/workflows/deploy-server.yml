@@ -38,17 +38,27 @@ jobs:
             --rsync-path="sudo rsync" \
             --exclude '.git/' \
             --exclude '.github/' \
+            --exclude '.gitignore' \
+            --exclude '.husky/' \
+            --exclude '.agents/' \
+            --exclude '.copilot-mcp.json' \
+            --exclude '.nojekyll' \
+            --exclude '.user.ini' \
             --exclude 'node_modules/' \
             --exclude 'tests/' \
-            --exclude 'backup/' \
-            --exclude '.agents/' \
-            --exclude '.user.ini' \
+            --exclude 'e2e/' \
             --exclude 'devops/' \
+            --exclude 'docs/' \
             --exclude 'wiki/' \
+            --exclude 'regression-results/' \
+            --exclude 'backup/' \
             --exclude '*.md' \
             --exclude 'package*.json' \
+            --exclude 'playwright.config.js' \
+            --exclude 'repomix.config.json' \
+            --exclude 'netlify.toml' \
+            --exclude 'CNAME' \
             --exclude 'jest.config*' \
-            --exclude '.husky/' \
             --exclude 'images/' \
             --exclude 'files/' \
             ./ ${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:${{ secrets.DEPLOY_PATH }}/
