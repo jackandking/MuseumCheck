@@ -670,6 +670,64 @@
             from { opacity: 1; }
             to { opacity: 0; visibility: hidden; }
         }
+
+        /* ===== E9 paywall: locked treasure card + unlock flow ===== */
+        .treasure-locked-card {
+            position: relative;
+            border: 1px dashed #b9b9d6;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            background: #f7f7fc;
+        }
+        .treasure-locked-card h4 {
+            margin: 0 0 6px 0;
+            color: #8888a6;
+        }
+        .treasure-locked-card .locked-meta {
+            font-size: 13px;
+            color: #999;
+        }
+        .treasure-locked-card .locked-blur {
+            height: 42px;
+            margin-top: 10px;
+            border-radius: 8px;
+            background: repeating-linear-gradient(45deg, #e8e8f2, #e8e8f2 8px, #f2f2fa 8px, #f2f2fa 16px);
+        }
+        .treasure-paywall {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 14px;
+            padding: 20px 18px;
+            margin: 16px 0;
+            color: #fff;
+            text-align: center;
+        }
+        .treasure-paywall h4 { margin: 0 0 8px 0; font-size: 17px; }
+        .treasure-paywall .paywall-sub { font-size: 13px; opacity: .92; margin-bottom: 14px; line-height: 1.6; }
+        .treasure-paywall .paywall-price { font-size: 22px; font-weight: 700; }
+        .treasure-paywall .paywall-price .strike { text-decoration: line-through; opacity: .65; font-size: 14px; font-weight: 400; margin-left: 8px; }
+        .treasure-paywall button {
+            background: #ffd54a;
+            color: #4a3b00;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        .treasure-paywall button:active { transform: scale(.98); }
+        .treasure-paywall .paywall-note { font-size: 12px; opacity: .8; margin-top: 10px; }
+        .treasure-qr-area { margin-top: 14px; }
+        .treasure-qr-area .qr-box {
+            display: inline-block;
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .treasure-qr-area .qr-hint { font-size: 13px; margin-top: 8px; opacity: .95; }
+        .treasure-qr-area .qr-status { font-size: 12px; margin-top: 6px; opacity: .8; }
     </style>
     
     <!-- Achievement Gamification CSS -->
@@ -1027,7 +1085,208 @@
             });
         }
         
+        // ===== E9 paywall: 分流 / 埋点 / 支付解锁 =====
+        const E9_PAY = {
+            APP_ID: 'tools.museum-treasures-paywall',
+            CHANNEL: 'museumcheck-treasures-web',
+            PRICE_A_FEN: 99,   // arm A: ¥0.99
+            PRICE_B_FEN: 499,  // arm B: ¥4.99
+            VISITOR_KEY: 'e9_visitor_id',
+            UNLOCK_KEY: 'e9_treasures_unlocked',
+            ENDPOINT: '/skillhub/museum-treasures',
+            POLL_INTERVAL_MS: 2500,
+            POLL_MAX_MS: 15 * 60 * 1000
+        };
+        const e9ShownMuseums = new Set();
+        let e9PollTimer = null;
+        let e9CurrentDetail = null; // museumBasicInfo of the modal being viewed
+
+        function e9VisitorId() {
+            let id = null;
+            try { id = localStorage.getItem(E9_PAY.VISITOR_KEY); } catch (e) { /* private mode */ }
+            if (!id) {
+                id = 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+                try { localStorage.setItem(E9_PAY.VISITOR_KEY, id); } catch (e) { /* ignore */ }
+            }
+            return id;
+        }
+
+        // Stable hash so the same visitor always sees the same price arm.
+        function e9Variant() {
+            const id = e9VisitorId();
+            let h = 0;
+            for (let i = 0; i < id.length; i++) { h = (h * 31 + id.charCodeAt(i)) >>> 0; }
+            return (h % 2 === 0) ? 'A' : 'B';
+        }
+
+        function e9PriceFen() {
+            return e9Variant() === 'A' ? E9_PAY.PRICE_A_FEN : E9_PAY.PRICE_B_FEN;
+        }
+
+        function e9FenToYuan(fen) {
+            return '¥' + (fen / 100).toFixed(2);
+        }
+
+        function isTreasureUnlocked(museumName) {
+            try {
+                return Boolean(JSON.parse(localStorage.getItem(E9_PAY.UNLOCK_KEY) || '{}')[museumName]);
+            } catch (e) { return false; }
+        }
+
+        function markTreasureUnlocked(museumName) {
+            let map = {};
+            try { map = JSON.parse(localStorage.getItem(E9_PAY.UNLOCK_KEY) || '{}'); } catch (e) { /* ignore */ }
+            map[museumName] = true;
+            try { localStorage.setItem(E9_PAY.UNLOCK_KEY, JSON.stringify(map)); } catch (e) { /* ignore */ }
+        }
+
+        function trackE9(event, data) {
+            try {
+                fetch('/api/track', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event,
+                        appId: E9_PAY.APP_ID,
+                        variant: e9Variant(),
+                        price_fen: e9PriceFen(),
+                        channel: E9_PAY.CHANNEL,
+                        ...data
+                    })
+                }).catch(() => {});
+            } catch (e) { /* never block UI on tracking */ }
+        }
+
+        function buildTreasurePaywallHTML(museumName) {
+            const variant = e9Variant();
+            const price = e9PriceFen();
+            if (!e9ShownMuseums.has(museumName)) {
+                e9ShownMuseums.add(museumName);
+                trackE9('paywall_show', { museum: museumName });
+            }
+            const safeName = museumName.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return `
+                <div class="treasure-paywall" id="e9Paywall">
+                    <h4>解锁「${museumName}」全部镇馆之宝深度介绍</h4>
+                    <div class="paywall-sub">高清文物照片 · 深度历史介绍 · 年代与出土来源 · 版权署名信息<br>本页第 1 件免费预览，解锁后永久可看全部珍藏</div>
+                    <div class="paywall-price">${e9FenToYuan(price)}<span class="strike">¥19.9</span></div>
+                    <button id="e9UnlockBtn" onclick="startTreasureUnlock('${safeName}')">微信扫码解锁全部珍藏</button>
+                    <div class="paywall-note">微信支付 · 由 MuseumCheck 官方提供 · 已解锁内容长期有效</div>
+                </div>
+            `;
+        }
+
+        async function startTreasureUnlock(museumName) {
+            const btn = document.getElementById('e9UnlockBtn');
+            if (btn) { btn.disabled = true; btn.textContent = '正在创建订单...'; }
+            trackE9('pay_click', { museum: museumName });
+            const exposureId = e9VisitorId() + '-' + Date.now().toString(36);
+            try {
+                const resp = await fetch(E9_PAY.ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        museumName,
+                        amountFen: e9PriceFen(),
+                        channel: E9_PAY.CHANNEL,
+                        variant: e9Variant(),
+                        exposure_id: exposureId
+                    })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (resp.status === 404) {
+                    showE9PaywallMessage(`「${museumName}」暂未收录镇馆之宝，无需解锁`);
+                    return;
+                }
+                if (resp.status !== 402 || !data.code_url || !data.out_trade_no) {
+                    showE9PaywallMessage('下单未成功，请稍后重试');
+                    if (btn) { btn.disabled = false; btn.textContent = '微信扫码解锁全部珍藏'; }
+                    return;
+                }
+                renderE9QR(museumName, data.qr_png, data.out_trade_no);
+            } catch (err) {
+                showE9PaywallMessage('网络异常，请稍后重试');
+                if (btn) { btn.disabled = false; btn.textContent = '微信扫码解锁全部珍藏'; }
+            }
+        }
+
+        function showE9PaywallMessage(msg) {
+            const wall = document.getElementById('e9Paywall');
+            if (!wall) return;
+            let note = wall.querySelector('.e9-msg');
+            if (!note) {
+                note = document.createElement('div');
+                note.className = 'paywall-note e9-msg';
+                wall.appendChild(note);
+            }
+            note.textContent = msg;
+        }
+
+        function renderE9QR(museumName, qrPng, outTradeNo) {
+            const wall = document.getElementById('e9Paywall');
+            if (!wall) return;
+            const btn = document.getElementById('e9UnlockBtn');
+            if (btn) btn.style.display = 'none';
+            let area = document.getElementById('e9QrArea');
+            if (!area) {
+                area = document.createElement('div');
+                area.className = 'treasure-qr-area';
+                area.id = 'e9QrArea';
+                wall.appendChild(area);
+            }
+            area.innerHTML = `
+                <div class="qr-box" id="e9QrBox"><img id="e9QrImg" alt="微信支付二维码" style="width:180px;height:180px;display:block;"></div>
+                <div class="qr-hint">长按二维码 或 微信「扫一扫」支付 ${e9FenToYuan(e9PriceFen())}</div>
+                <div class="qr-status" id="e9QrStatus">等待支付中...</div>
+            `;
+            if (qrPng) {
+                document.getElementById('e9QrImg').src = qrPng;
+            } else {
+                document.getElementById('e9QrBox').innerHTML = '<div style="width:180px;height:180px;display:flex;align-items:center;justify-content:center;color:#888;">二维码生成失败<br>请刷新重试</div>';
+                return;
+            }
+            trackE9('qr_render', { museum: museumName, out_trade_no: outTradeNo });
+            pollE9Payment(museumName, outTradeNo, Date.now());
+        }
+
+        function pollE9Payment(museumName, outTradeNo, startedAt) {
+            if (e9PollTimer) clearTimeout(e9PollTimer);
+            if (Date.now() - startedAt > E9_PAY.POLL_MAX_MS) {
+                const status = document.getElementById('e9QrStatus');
+                if (status) status.textContent = '二维码已超时，如已完成支付请刷新页面查看';
+                return;
+            }
+            e9PollTimer = setTimeout(async () => {
+                try {
+                    const resp = await fetch(E9_PAY.ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-Out-Trade-No': outTradeNo },
+                        body: JSON.stringify({ museumName, amountFen: e9PriceFen() })
+                    });
+                    if (resp.ok) {
+                        const data = await resp.json().catch(() => ({}));
+                        if (data.success && data.treasures && data.treasures.length > 0) {
+                            markTreasureUnlocked(museumName);
+                            trackE9('pay_success', { museum: museumName, out_trade_no: outTradeNo, amount_fen: e9PriceFen(), variant: e9Variant(), exposure_id: outTradeNo });
+                            if (e9PollTimer) { clearTimeout(e9PollTimer); e9PollTimer = null; }
+                            if (e9CurrentDetail) {
+                                await showTreasureDetail(e9CurrentDetail); // re-render fully unlocked
+                            } else {
+                                const status = document.getElementById('e9QrStatus');
+                                if (status) status.textContent = '✅ 解锁成功！请关闭弹窗后重新打开查看';
+                            }
+                            return;
+                        }
+                    }
+                } catch (err) { /* transient network error: keep polling */ }
+                const status = document.getElementById('e9QrStatus');
+                if (status) status.textContent = '等待支付中...（每 3 秒自动确认）';
+                pollE9Payment(museumName, outTradeNo, startedAt);
+            }, E9_PAY.POLL_INTERVAL_MS);
+        }
+
         async function showTreasureDetail(museumBasicInfo) {
+            e9CurrentDetail = museumBasicInfo;
             const modal = document.getElementById('treasureModal');
             const modalBody = document.getElementById('modalBody');
             
@@ -1050,28 +1309,44 @@
             let content = '';
             
             // Display treasure collections with photos first
+            // E9 paywall: 1st treasure free (full), the rest locked until paid.
             if (museum.collections && museum.collections.length > 0) {
+                const unlocked = isTreasureUnlocked(museum.name);
                 content += `
                     <div class="treasure-detail-section">
                         <h3>📸 镇馆之宝珍品</h3>
                 `;
-                museum.collections.forEach(collection => {
-                    const imgUrl = getImageUrl(collection.imageUrl);
-                    content += `
-                        <div class="treasure-detail-item">
-                            <img src="${imgUrl}"
-                                 alt="${collection.name}"
-                                 class="treasure-detail-photo"
-                                 onclick="window.open('${imgUrl}', '_blank')"
-                                 onload="trackImageLoad(true, '${collection.imageUrl}')"
-                                 onerror="trackImageLoad(false, '${collection.imageUrl}'); this.style.display='none'">
-                            <h4 style="margin: 10px 0; color: #667eea;">${collection.name}</h4>
-                            ${(window.MuseumAttribution && MuseumAttribution.html(collection)) || ''}
-                            <p style="line-height: 1.7;">${collection.description}</p>
-                        </div>
-                    `;
+                museum.collections.forEach((collection, idx) => {
+                    if (idx === 0 || unlocked) {
+                        const imgUrl = getImageUrl(collection.imageUrl);
+                        content += `
+                            <div class="treasure-detail-item">
+                                <img src="${imgUrl}"
+                                     alt="${collection.name}"
+                                     class="treasure-detail-photo"
+                                     onclick="window.open('${imgUrl}', '_blank')"
+                                     onload="trackImageLoad(true, '${collection.imageUrl}')"
+                                     onerror="trackImageLoad(false, '${collection.imageUrl}'); this.style.display='none'">
+                                <h4 style="margin: 10px 0; color: #667eea;">${collection.name}</h4>
+                                ${(window.MuseumAttribution && MuseumAttribution.html(collection)) || ''}
+                                <p style="line-height: 1.7;">${collection.description}</p>
+                            </div>
+                        `;
+                    } else {
+                        content += `
+                            <div class="treasure-locked-card">
+                                <h4>🔒 ${collection.name}</h4>
+                                <div class="locked-meta">${[collection.dynasty, collection.category].filter(Boolean).join(' · ') || '年代与类别解锁后可见'}</div>
+                                <div class="locked-blur"></div>
+                                <div class="locked-meta" style="margin-top:8px;">高清照片 · 深度介绍 · 年代来源 · 版权信息</div>
+                            </div>
+                        `;
+                    }
                 });
                 content += `</div>`;
+                if (!unlocked && museum.collections.length > 1) {
+                    content += buildTreasurePaywallHTML(museum.name);
+                }
             }
             
             // Extract treasure mentions from checklists for detail view
