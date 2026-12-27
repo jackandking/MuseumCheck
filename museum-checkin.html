@@ -23,6 +23,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
+    <script>
+        // Demo Mode (?demo=1)：视频录制/演示用布局（单列大卡、大字号、隐藏无关 UI）。
+        // 只在显式携带 demo=1 时激活，不影响正常用户路径。详见 plans/ep4-design-plan.md。
+        if (/(^|[?&])demo=1(&|$)/.test(location.search)) {
+            document.documentElement.className += ' demo-mode';
+        }
+    </script>
     <script src="js/debug-mode.js"></script>
     
     <!-- Deferred Analytics Loading - Load after page becomes interactive -->
@@ -185,6 +192,58 @@
             .checkin-header h1 { font-size: 0.9em; }
             .menu-button, .settings-button { width: 40px; height: 40px; margin: 0 4px; }
         }
+
+        /* ===== Demo Mode (?demo=1) — 视频录制演示布局 =====
+           目标：镜头友好。单列大卡 + 大字号 + 隐藏与打卡无关的 chrome。
+           仅在 html.demo-mode 下生效（见 head 检测脚本），零影响正常用户。 */
+        html.demo-mode .menu-button,
+        html.demo-mode .settings-button,
+        html.demo-mode .site-footer,
+        html.demo-mode .visit-feedback,
+        html.demo-mode .next-task-badge {
+            display: none !important;
+        }
+        html.demo-mode body { padding: 16px; }
+        html.demo-mode .checkin-header h1 { font-size: 1.7em; font-weight: 700; }
+        html.demo-mode .visit-coach-title { font-size: 1.6em; }
+        html.demo-mode .visit-coach-description { font-size: 1.25em; line-height: 1.5; }
+        html.demo-mode .visit-coach-steps { font-size: 1.1em; }
+        html.demo-mode .visit-coach-button { font-size: 1.25em; padding: 14px 30px; }
+        html.demo-mode .progress-text { font-size: 1.5em; font-weight: 700; }
+        html.demo-mode .progress-stars { font-size: 1.4em; }
+        html.demo-mode .progress-bar { height: 16px; }
+        html.demo-mode .task-grid {
+            grid-template-columns: 1fr !important;
+            gap: 26px;
+        }
+        html.demo-mode .task-card { padding: 26px 24px; min-height: 0; }
+        html.demo-mode .task-card-image { height: 300px; border-radius: 16px; }
+        html.demo-mode .task-icon { font-size: 110px; }
+        html.demo-mode .task-title { font-size: 30px; font-weight: 700; margin-bottom: 8px; }
+        html.demo-mode .task-subtitle { font-size: 22px; line-height: 1.5; }
+        html.demo-mode .completion-badge { width: 48px; height: 48px; font-size: 26px; }
+        /* 任务详情弹窗同步放大 */
+        html.demo-mode .modal-content { max-width: 720px; font-size: 19px; }
+        html.demo-mode .modal-content .task-title { font-size: 30px; }
+        html.demo-mode .modal-content .task-subtitle { font-size: 22px; line-height: 1.5; }
+        html.demo-mode .modal-content h2 { font-size: 26px; }
+        html.demo-mode .modal-content h3 { font-size: 22px; }
+        html.demo-mode .photo-upload-label { font-size: 19px; padding: 18px; }
+        html.demo-mode .photo-status { font-size: 19px; }
+        html.demo-mode .modal-content button { font-size: 19px; }
+        /* 弹窗横屏一屏化：隐藏头图/图标/馆图反馈条（卡片已有图，弹窗聚焦上传交互），隐藏宠物浮标 */
+        html.demo-mode .pet-floating,
+        html.demo-mode #petFloating,
+        html.demo-mode .task-image,
+        html.demo-mode .task-detail-icon,
+        html.demo-mode #mcPhotoCorrection-btn-wrap { display: none !important; }
+        html.demo-mode .task-detail-title { font-size: 26px; margin-bottom: 4px; }
+        html.demo-mode .task-detail-description { font-size: 20px; }
+        html.demo-mode .photo-section { margin-top: 10px; }
+        /* 弹窗 flex 重排：照片上传区提到标题之后（讲解提示等内容让位下移），确保首屏可见 */
+        html.demo-mode .modal-content:has(#photoSection) { display: flex; flex-direction: column; }
+        html.demo-mode .modal-content:has(#photoSection) > .modal-header { order: -2; }
+        html.demo-mode .modal-content:has(#photoSection) > #photoSection { order: -1; }
 
         /* ===== Game Choice Overlay - Claymorphism Style (Inline for immediate effect) ===== */
         .game-choice-overlay {
