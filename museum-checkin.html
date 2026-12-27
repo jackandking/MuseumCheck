@@ -38,7 +38,11 @@
         // This significantly improves LCP (Largest Contentful Paint) and FID (First Input Delay)
         (function() {
             'use strict';
-            
+
+            // Demo Mode (?demo=1)：视频录制专用，不加载任何统计脚本
+            // （避免镜头里出现 Hotjar 反馈悬浮窗，也避免录制流量污染统计数据）
+            if (/(^|[?&])demo=1(&|$)/.test(location.search)) return;
+
             // Timing constants for analytics loading (in milliseconds)
             var IDLE_CALLBACK_TIMEOUT = 3000;  // Maximum wait time for requestIdleCallback
             var FALLBACK_LOAD_DELAY = 1500;    // Delay when requestIdleCallback not available
