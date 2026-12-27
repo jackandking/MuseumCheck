@@ -248,6 +248,9 @@
         html.demo-mode .modal-content:has(#photoSection) { display: flex; flex-direction: column; }
         html.demo-mode .modal-content:has(#photoSection) > .modal-header { order: -2; }
         html.demo-mode .modal-content:has(#photoSection) > #photoSection { order: -1; }
+        /* 完成庆祝弹窗：窄横窗（桌面断点宽度）下也可滚动，海报从顶部完整展示 */
+        html.demo-mode .completion-celebration { overflow-y: auto; justify-content: flex-start; padding-top: 64px; }
+        html.demo-mode .poster-preview img { max-height: none; }
 
         /* ===== Game Choice Overlay - Claymorphism Style (Inline for immediate effect) ===== */
         .game-choice-overlay {
