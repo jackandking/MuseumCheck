@@ -76,7 +76,7 @@
             case 'emotionScene': {
                 // 快手小程序 web-view 只允许业务域名内跳转：museumcheck.cn 与承载页同源，
                 // 且必须用 location.href 在当前 web-view 打开，window.open/_blank 或跨域名会弹「不支持非业务域名」。
-                const url = 'https://museumcheck.cn/common/emotion-scene?v=museum_hub';
+                const url = 'https://museumcheck.cn/common/emotion-scene/?v=museum_hub';
                 const ua = (navigator.userAgent || '').toLowerCase();
                 const inKuaishou = (typeof window.ks !== 'undefined' && window.ks.navigateTo)
                     || window.location.search.includes('affiliate=KS')
