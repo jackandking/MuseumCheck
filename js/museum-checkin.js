@@ -3865,8 +3865,20 @@
             document.getElementById('taskModal').classList.add('show');
         }
 
+        // 快手小程序 web-view 环境判定：官方不允许小程序奖励涉及小游戏内容，
+        // 在 KS 内强制关闭小游戏奖励，浏览器端保留原行为。
+        function isKuaishouWebView() {
+            try {
+                const ua = (navigator.userAgent || '').toLowerCase();
+                return (typeof window.ks !== 'undefined' && !!window.ks.navigateTo)
+                    || window.location.search.includes('affiliate=KS')
+                    || ua.includes('kuaishou') || ua.includes('kwai');
+            } catch (e) { return false; }
+        }
+
         // Complete a task
         function loadGameRewardSetting() {
+            if (isKuaishouWebView()) return false;
             try {
                 const saved = localStorage.getItem('gameRewardEnabled');
                 return saved === null ? true : saved === 'true';
@@ -8693,6 +8705,10 @@
                 };
             }
 
+            // KS 环境隐藏「游戏奖励」设置分区（官方不允许小程序奖励涉及小游戏）
+            const gameRewardSection = document.getElementById('gameRewardSection');
+            if (isKuaishouWebView() && gameRewardSection) gameRewardSection.style.display = 'none';
+
             // Load game reward toggle state
             const gameRewardEnabled = loadGameRewardSetting();
             const gameRewardToggle = document.getElementById('gameRewardToggle');
@@ -8911,6 +8927,8 @@
         });
 
         function showGameChoiceOverlay(taskIndex, options = {}) {
+            // 快手小程序不允许奖励涉及小游戏，KS 环境一律不弹
+            if (isKuaishouWebView()) return;
             const overlay = document.getElementById('gameChoiceOverlay');
             const grid = document.getElementById('gameChoiceGrid');
             const skipBtn = document.getElementById('gameChoiceSkip');

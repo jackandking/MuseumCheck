@@ -19,7 +19,6 @@
         { action: 'quiz', icon: '🎓', text: '考一考', alwaysShow: true },
         { action: 'surveyIndex', icon: '🎯', text: '统一统', alwaysShow: true },
         { action: 'together', icon: '🤝', text: '同行探索', alwaysShow: true },
-        { action: 'emotionScene', icon: '🧠', text: '亲子情绪测一测', alwaysShow: true },
         { action: 'home', icon: '🏠', text: '返回主页', showOnSubPages: true }
     ];
 
@@ -73,21 +72,6 @@
             case 'together':
                 window.location.href = getBasePath() + 'together.html';
                 break;
-            case 'emotionScene': {
-                // 快手小程序 web-view 只允许业务域名内跳转：museumcheck.cn 与承载页同源，
-                // 且必须用 location.href 在当前 web-view 打开，window.open/_blank 或跨域名会弹「不支持非业务域名」。
-                const url = 'https://museumcheck.cn/common/emotion-scene/?v=museum_hub';
-                const ua = (navigator.userAgent || '').toLowerCase();
-                const inKuaishou = (typeof window.ks !== 'undefined' && window.ks.navigateTo)
-                    || window.location.search.includes('affiliate=KS')
-                    || ua.includes('kuaishou') || ua.includes('kwai');
-                if (inKuaishou) {
-                    window.location.href = url;
-                } else {
-                    window.open(url, '_blank');
-                }
-                break;
-            }
             case 'eventWall':
                 window.open(getBasePath() + 'event-wall.html', '_blank');
                 break;
