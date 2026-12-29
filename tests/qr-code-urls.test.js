@@ -175,25 +175,22 @@ describe('Museum QR Code URLs', () => {
     });
 
     describe('Fireworks Wall Integration', () => {
-        test('fireworks-wall.html should map museum IDs to QR codes', () => {
+        // 快手小程序第三方引流合规：烟花墙站外二维码已下线（2026-12-29）
+        test('fireworks-wall.html should NOT render external QR codes', () => {
             const fireworksWallPath = path.join(__dirname, '..', 'fireworks-wall.html');
             if (fs.existsSync(fireworksWallPath)) {
                 const content = fs.readFileSync(fireworksWallPath, 'utf8');
-                
-                // Should have QR code mapping for Zhaoyuan museum
-                expect(content).toContain('zhaoyuan-hengli-watch-museum');
-                expect(content).toContain('MuseumCheck_QRCode_ZhaoyuanHengliWatchMuseum.png');
+                expect(content).not.toContain('MuseumCheck_QRCode_WX.jpg');
+                expect(content).not.toContain('微信小程序二维码');
+                expect(content).not.toContain('museumQrCodes');
             }
         });
 
-        test('fireworks-wall.html updateQrCode function should exist', () => {
+        test('fireworks-wall.html should keep updateQrCode as no-op', () => {
             const fireworksWallPath = path.join(__dirname, '..', 'fireworks-wall.html');
             if (fs.existsSync(fireworksWallPath)) {
                 const content = fs.readFileSync(fireworksWallPath, 'utf8');
-                
-                // Should have updateQrCode function
-                expect(content).toContain('function updateQrCode');
-                expect(content).toContain('museumQrCodes');
+                expect(content).toContain('function updateQrCode() {}');
             }
         });
     });

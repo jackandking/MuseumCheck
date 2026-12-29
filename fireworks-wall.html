@@ -647,67 +647,8 @@
             });
         }
 
-        // Function to update QR code based on museum filter
-        function updateQrCode() {
-            const wechatQrCodeImg = document.querySelector('#wechatQrCode img');
-            const qrLabel = document.querySelector('#wechatQrCode .qr-label');
-            
-            if (!wechatQrCodeImg || !qrLabel) return;
-
-            // Helper: kebab-case id -> PascalCase (for filename convention)
-            function toPascalCase(id) {
-                return String(id)
-                    .split('-')
-                    .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-                    .join('');
-            }
-
-            if (filterMuseumId) {
-                // Explicit overrides for special naming (optional)
-                // V3-supported museums with dedicated QR codes
-                const museumQrCodes = {
-                    'forbidden-city': 'MuseumCheck_QRCode_ForbiddenCity.png',
-                    'national-museum': 'MuseumCheck_QRCode_NationalMuseum.png',
-                    'pinghu-museum': 'MuseumCheck_QRCode_PinghuMuseum.png',
-                    'beijing-capital-museum': 'MuseumCheck_QRCode_BeijingCapitalMuseum.png',
-                    'china-art-museum': 'MuseumCheck_QRCode_ChinaArtMuseum.png',
-                    'china-military-museum': 'MuseumCheck_QRCode_ChinaMilitaryMuseum.png',
-                    'beijing-natural-history-museum': 'MuseumCheck_QRCode_BeijingNaturalHistoryMuseum.png',
-                    'china-railway-museum': 'MuseumCheck_QRCode_ChinaRailwayMuseum.png',
-                    'beijing-planetarium': 'MuseumCheck_QRCode_BeijingPlanetarium.png',
-                    'beijing-art-museum': 'MuseumCheck_QRCode_BeijingArtMuseum.png',
-                    'china-science-technology-museum': 'MuseumCheck_QRCode_ChinaScienceTechnologyMuseum.png',
-                    'zhaoyuan-hengli-watch-museum': 'MuseumCheck_QRCode_ZhaoyuanHengliWatchMuseum.png'
-                };
-
-                // Prefer explicit map; otherwise auto-generate by naming convention
-                const explicit = museumQrCodes[filterMuseumId];
-                const candidate = explicit || `MuseumCheck_QRCode_${toPascalCase(filterMuseumId)}.png`;
-
-                // Set label/alt on successful load; fallback to default on error
-                wechatQrCodeImg.onload = () => {
-                    wechatQrCodeImg.alt = `${filterMuseumName}打卡二维码`;
-                    qrLabel.textContent = '扫码打卡';
-                };
-                wechatQrCodeImg.onerror = () => {
-                    // Fallback to default WeChat QR
-                    wechatQrCodeImg.onerror = null; // prevent loop
-                    wechatQrCodeImg.src = 'MuseumCheck_QRCode_WX.jpg';
-                    wechatQrCodeImg.alt = '微信小程序二维码';
-                    qrLabel.textContent = '扫码放烟花';
-                };
-
-                wechatQrCodeImg.src = candidate;
-            } else {
-                // No museum filter: show default
-                wechatQrCodeImg.src = 'MuseumCheck_QRCode_WX.jpg';
-                wechatQrCodeImg.alt = '微信小程序二维码';
-                qrLabel.textContent = '扫码放烟花';
-            }
-        }
-
-        // Update QR code on page load
-        window.addEventListener('DOMContentLoaded', updateQrCode);
+        // 站外二维码已下线（快手小程序第三方引流合规）
+        function updateQrCode() {}
 
         // Set canvas size
         function setCanvasSize() {
