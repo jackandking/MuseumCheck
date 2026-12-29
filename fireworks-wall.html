@@ -434,11 +434,7 @@
     <button class="settings-button" id="settingsButton" title="设置">⚙️</button>
     <button class="close-button" id="closeButton" title="关闭烟花墙">×</button>
 
-    <!-- WeChat QR Code -->
-    <div class="wechat-qr-code" id="wechatQrCode">
-        <img src="MuseumCheck_QRCode_WX.jpg" alt="微信小程序二维码">
-        <div class="qr-label">扫码放烟花</div>
-    </div>
+    <!-- 快手小程序内不展示站外二维码（第三方引流合规） -->
 
     <!-- Settings Modal -->
     <div class="settings-modal" id="settingsModal">
@@ -506,12 +502,6 @@
                 <div class="settings-option">
                     <span class="settings-option-label">烟花文字</span>
                     <div class="settings-toggle active" id="toggleFireworkText">
-                        <div class="settings-toggle-knob"></div>
-                    </div>
-                </div>
-                <div class="settings-option">
-                    <span class="settings-option-label">二维码</span>
-                    <div class="settings-toggle active" id="toggleQrCode">
                         <div class="settings-toggle-knob"></div>
                     </div>
                 </div>
@@ -1846,9 +1836,9 @@
             // Update global flag for sound
             window.soundEnabled = settings.soundEnabled;
             
-            // Apply QR code visibility
-            wechatQrCode.style.display = settings.showQrCode ? 'flex' : 'none';
-            toggleQrCode.classList.toggle('active', settings.showQrCode);
+            // Apply QR code visibility（站外二维码已下线，判空防护）
+            if (wechatQrCode) wechatQrCode.style.display = settings.showQrCode ? 'flex' : 'none';
+            if (toggleQrCode) toggleQrCode.classList.toggle('active', settings.showQrCode);
 
             // Reflect launch interval input if present
             const launchIntervalInput = document.getElementById('launchIntervalInput');
@@ -1899,7 +1889,7 @@
             applySettings();
         });
         
-        toggleQrCode.addEventListener('click', () => {
+        if (toggleQrCode) toggleQrCode.addEventListener('click', () => {
             settings.showQrCode = !settings.showQrCode;
             saveSettings();
             applySettings();

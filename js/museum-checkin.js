@@ -4802,6 +4802,11 @@
                     alert('搜索失败，请重试');
                 }
             } else if (source === 'baidu') {
+                // 快手小程序 web-view 内禁止打开站外网址（第三方引流合规）
+                if (isKuaishouWebView()) {
+                    alert('小程序内暂不支持跳转外部图片站，请直接粘贴图片地址');
+                    return;
+                }
                 // Open Baidu image search in new tab
                 window.open(`https://image.baidu.com/search/index?tn=baiduimage&word=${encodeURIComponent(query)}`, '_blank');
                 // Show prompt to paste URL
@@ -5416,6 +5421,8 @@
 
             // Unified footer QR drawing: museum QR → website QR → website text, always drives traffic to museumcheck.cn
             const drawQROrFallback = (footerY, qrImg) => {
+                // 快手小程序 web-view 内不绘制站外二维码/网址（第三方引流合规）
+                if (isKuaishouWebView()) return;
                 if (qrImg) {
                     const qrSize = 120;
                     const qrX = W - qrSize - 40;
@@ -8560,6 +8567,11 @@
                 ? `${searchQuery} ${museumName} 文物 高清`
                 : `${searchQuery} 文物 高清`;
             
+            // 快手小程序 web-view 内禁止打开站外网址（第三方引流合规）
+            if (isKuaishouWebView()) {
+                alert('小程序内暂不支持跳转外部图片站，请直接粘贴图片地址');
+                return;
+            }
             // Generate Baidu image search URL
             const encodedQuery = encodeURIComponent(optimizedQuery);
             const baiduUrl = `https://image.baidu.com/search/index?tn=baiduimage&word=${encodedQuery}`;

@@ -4653,7 +4653,7 @@ class MuseumCheckApp {
         // Fallback: Copy to clipboard
         try {
             await navigator.clipboard.writeText(shareURL);
-            this.showNotification('链接已复制到剪贴板！可以通过微信等应用分享给朋友', 'success');
+            this.showNotification('链接已复制到剪贴板！可以分享给朋友', 'success');
             
             this.trackEvent('checklist_shared', {
                 'museum_id': museum.id,
@@ -10039,15 +10039,19 @@ class MuseumCheckApp {
             if (source === 'wikimedia') {
                 images = await this.searchWikimediaImages(query);
             } else {
-                // For Baidu, show instruction
+                // For Baidu, show instruction (快手小程序内不展示站外网址，避免第三方引流)
+                const inKs = (typeof window.ks !== 'undefined' && !!window.ks.navigateTo)
+                    || window.location.search.includes('affiliate=KS')
+                    || (navigator.userAgent || '').toLowerCase().includes('kuaishou')
+                    || (navigator.userAgent || '').toLowerCase().includes('kwai');
                 resultsContainer.innerHTML = `
                     <div class="treasure-search-empty">
-                        <p>请访问百度图片搜索：</p>
+                        ${inKs ? '<p>小程序内暂不支持跳转外部图片站</p>' : `<p>请访问百度图片搜索：</p>
                         <a href="https://image.baidu.com/search/index?tn=baiduimage&word=${encodeURIComponent(query)}" 
                            target="_blank" 
                            style="color: var(--primary-color); text-decoration: underline;">
                            点击打开百度图片
-                        </a>
+                        </a>`}
                         <p style="margin-top: 10px;">找到合适的图片后，右键复制图片地址，然后粘贴到下方：</p>
                         <input type="text" id="baiduImageUrl" class="treasure-search-input" 
                                placeholder="粘贴图片URL" style="margin-top: 10px;" data-museum-id="${museumId}">

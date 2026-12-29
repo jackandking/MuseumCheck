@@ -1098,6 +1098,15 @@
             POLL_MAX_MS: 15 * 60 * 1000
         };
         const e9ShownMuseums = new Set();
+        // 快手小程序 web-view 内禁止微信扫码/二维码等第三方引流与支付方式，隐藏付费墙
+        function isKuaishouWebView() {
+            try {
+                const ua = (navigator.userAgent || '').toLowerCase();
+                return (typeof window.ks !== 'undefined' && !!window.ks.navigateTo)
+                    || window.location.search.includes('affiliate=KS')
+                    || ua.includes('kuaishou') || ua.includes('kwai');
+            } catch (e) { return false; }
+        }
         let e9PollTimer = null;
         let e9CurrentDetail = null; // museumBasicInfo of the modal being viewed
 
@@ -1344,7 +1353,7 @@
                     }
                 });
                 content += `</div>`;
-                if (!unlocked && museum.collections.length > 1) {
+                if (!unlocked && museum.collections.length > 1 && !isKuaishouWebView()) {
                     content += buildTreasurePaywallHTML(museum.name);
                 }
             }
