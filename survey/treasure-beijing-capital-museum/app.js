@@ -148,17 +148,17 @@ function getDefaultMuseumData() {
         },
         {
             "name": "凤首扁壶",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/65/%E6%99%AF%E5%BE%B7%E9%95%87%E7%AA%91%E9%9D%92%E8%8A%B1%E5%87%A4%E9%A6%96%E6%89%81%E5%A3%B609124.jpg",
+            "imageUrl": "https://museumcheck.cn/images/beijing-capital-museum-t1-v1.jpg",
             "description": "用户添加的镇馆之宝"
         },
         {
             "name": "水月观音",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/98/%E6%99%AF%E5%BE%B7%E9%95%87%E7%AA%91%E9%9D%92%E7%99%BD%E9%87%89%E6%B0%B4%E6%9C%88%E8%A7%82%E9%9F%B3%E8%8F%A9%E8%90%A8%E5%83%8F08858.jpg",
+            "imageUrl": "https://museumcheck.cn/images/beijing-capital-museum-photo-v1.jpg",
             "description": "用户添加的镇馆之宝"
         },
         {
             "name": "魏太和造像",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Northern_Wei_Buddha_Statue.jpg",
+            "imageUrl": "https://museumcheck.cn/images/beijing-capital-museum-photo-v1.jpg",
             "description": "用户添加的镇馆之宝"
         }
     ]
@@ -171,21 +171,21 @@ function getDefaultMuseumData() {
 const defaultDistractors = [
     {
         name: "《清明上河图》",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg",
+        imageUrl: "https://museumcheck.cn/images/beijing-capital-museum-photo-v1.jpg",
         description: "北宋画家张择端作品，中国十大传世名画之一",
         museumId: "forbidden-city",
         museumName: "故宫博物院"
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Houmuwu_Ding.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/beijing-capital-museum-t1-v1.jpg/600px-Houmuwu_Ding.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
     },
     {
         name: "大克鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Da_Ke_ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/beijing-capital-museum-t2-v1.jpg",
         description: "西周晚期青铜器，铭文290字",
         museumId: "shanghai-museum",
         museumName: "上海博物馆"

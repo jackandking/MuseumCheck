@@ -129,21 +129,21 @@ function getDefaultMuseumData() {
     return {
         id: "china-archaeology-museum",
         name: "中国考古博物馆",
-        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/%E9%99%95%E8%A5%BF%E7%9C%81%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86%E6%AD%A3%E9%97%A8.jpg/800px-%E9%99%95%E8%A5%BF%E7%9C%81%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86%E6%AD%A3%E9%97%A8.jpg",
+        image: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg/800px-%E9%99%95%E8%A5%BF%E7%9C%81%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86%E6%AD%A3%E9%97%A8.jpg",
         collections: [
             {
                 name: "绿松石龙形器",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a2/20240815_Erlitou_Site_05.jpg",
+                imageUrl: "https://museumcheck.cn/images/national-museum-t6-v1.jpg",
                 description: "二里头遗址出土，距今约3700年，由2000多片绿松石组成"
             },
             {
                 name: "嵌绿松石象牙杯",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a2/20240815_Erlitou_Site_05.jpg",
+                imageUrl: "https://museumcheck.cn/images/national-museum-t6-v1.jpg",
                 description: "商代早期王室饮器，工艺精湛"
             },
             {
                 name: "甲骨文",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Beijing_Forbidden_City_water_vessel-20071018-RM-150052.jpg/600px-Beijing_Forbidden_City_water_vessel-20071018-RM-150052.jpg",
+                imageUrl: "https://museumcheck.cn/images/jingdezhen-museum-t2-v1.jpg/600px-Beijing_Forbidden_City_water_vessel-20071018-RM-150052.jpg",
                 description: "中国现存最早的成熟文字系统"
             }
         ]
@@ -156,21 +156,21 @@ function getDefaultMuseumData() {
 const defaultDistractors = [
     {
         name: "《清明上河图》",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg",
         description: "北宋画家张择端作品，中国十大传世名画之一",
         museumId: "forbidden-city",
         museumName: "故宫博物院"
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Houmuwu_Ding.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg/600px-Houmuwu_Ding.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
     },
     {
         name: "大克鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Da_Ke_ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-t2-v1.jpg",
         description: "西周晚期青铜器，铭文290字",
         museumId: "shanghai-museum",
         museumName: "上海博物馆"

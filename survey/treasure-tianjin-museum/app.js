@@ -129,36 +129,36 @@ function getDefaultMuseumData() {
     return {
     "id": "tianjin-museum",
     "name": "天津博物馆",
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png",
+    "image": "https://museumcheck.cn/images/national-museum-t5-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png",
     "collections": [
         {
             "name": "西周太保鼎",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Taibao_Ding.jpg",
+            "imageUrl": "https://museumcheck.cn/images/national-museum-t5-v1.jpg",
             "description": "西周重臣召公奭的礼器，四柱足方鼎造型独特，是梁山七器中唯一留在国内的一件。"
         },
         {
             "name": "北宋范宽《雪景寒林图》",
-            "imageUrl": "https://letmetry.cloud/images/1000472018.jpg",
+            "imageUrl": "https://museumcheck.cn/images/luoyang-museum-photo-v1.jpg",
             "description": "北宋山水画巅峰之作，描绘北方冬日雪后群山密林的磅礴气势，高近2米。"
         },
         {
             "name": "清乾隆珐琅彩芍药雉鸡图玉壶春瓶",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9d/%E6%B8%85%E4%BB%A3_%E4%B9%BE%E9%9A%86%E6%AC%BE%E7%8F%90%E7%90%85%E5%BD%A9%E8%8A%8D%E8%8D%AF%E9%9B%8F%E9%B8%A1%E5%9B%BE%E7%8E%89%E5%A3%B6%E6%98%A5%E7%93%B6.png",
+            "imageUrl": "https://museumcheck.cn/images/national-museum-t1-v1.jpg",
             "description": "清宫旧藏珐琅彩精品，融合诗书画印四种艺术，是乾隆时期宫廷工艺巅峰之作。"
         },
         {
             "name": "翡翠蝈蝈白菜",
-            "imageUrl": "https://letmetry.cloud/images/1000472017.jpg",
+            "imageUrl": "https://museumcheck.cn/images/jingdezhen-museum-photo-v1.jpg",
             "description": "翡翠雕刻的白菜上趴着一只栩栩如生的蝈蝈，比台北故宫的翠玉白菜多了一只有趣的小虫。"
         },
         {
             "name": "泥人张彩塑",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/%E6%B3%A5%E4%BA%BA%E5%BC%B5%E6%B8%85%E4%BB%A3%E4%BA%BA%E7%89%A9%E6%B3%A5%E5%83%8F.jpg/960px-%E6%B3%A5%E4%BA%BA%E5%BC%B5%E6%B8%85%E4%BB%A3%E4%BA%BA%E7%89%A9%E6%B3%A5%E5%83%8F.jpg",
+            "imageUrl": "https://museumcheck.cn/images/national-museum-t3-v1.jpg/960px-%E6%B3%A5%E4%BA%BA%E5%BC%B5%E6%B8%85%E4%BB%A3%E4%BA%BA%E7%89%A9%E6%B3%A5%E5%83%8F.jpg",
             "description": "天津非遗代表作，第一代泥人张张明山能边看戏边在袖中捏出演员肖像，技艺出神入化。"
         },
         {
             "name": "杨柳青木版年画",
-            "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg/960px-%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg",
+            "imageUrl": "https://museumcheck.cn/images/henan-museum-t3-v1.jpg/960px-%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg",
             "description": "400年历史的天津特色年画，先刻版印轮廓再手工上色，最经典的胖娃娃抱鲤鱼寓意年年有余。"
         }
     ]
@@ -171,21 +171,21 @@ function getDefaultMuseumData() {
 const defaultDistractors = [
     {
         name: "《清明上河图》",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg",
         description: "北宋画家张择端作品，中国十大传世名画之一",
         museumId: "forbidden-city",
         museumName: "故宫博物院"
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Houmuwu_Ding.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg/600px-Houmuwu_Ding.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
     },
     {
         name: "大克鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Da_Ke_ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-t2-v1.jpg",
         description: "西周晚期青铜器，铭文290字",
         museumId: "shanghai-museum",
         museumName: "上海博物馆"

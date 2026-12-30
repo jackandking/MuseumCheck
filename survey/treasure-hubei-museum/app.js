@@ -171,21 +171,21 @@ function getDefaultMuseumData() {
 const defaultDistractors = [
     {
         name: "《清明上河图》",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg",
+        imageUrl: "https://museumcheck.cn/images/hubei-museum-t3-v1.jpg",
         description: "北宋画家张择端作品，中国十大传世名画之一",
         museumId: "forbidden-city",
         museumName: "故宫博物院"
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Houmuwu_Ding.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/hubei-museum-t4-v1.jpg/600px-Houmuwu_Ding.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
     },
     {
         name: "大克鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Da_Ke_ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/hubei-museum-t3-v1.jpg",
         description: "西周晚期青铜器，铭文290字",
         museumId: "shanghai-museum",
         museumName: "上海博物馆"

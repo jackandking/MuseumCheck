@@ -110,17 +110,17 @@ function getDefaultMuseumData() {
         collections: [
             {
                 name: "《清明上河图》",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg",
+                imageUrl: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg",
                 description: "北宋画家张择端作品，中国十大传世名画之一"
             },
             {
                 name: "太和殿金漆雕龙宝座",
-                imageUrl: "https://miaobi-lite.bj.bcebos.com/miaobi/5mao/b%276b6Z5qSF5Zu%2B54mHXzE3MzQ3MTUwNzYuNDk3MDIyMl8xNzM0NzE1MDc2LjgxODE2NDY%3D%27/1.png",
+                imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg",
                 description: "九龙环绕象征九五之尊"
             },
             {
                 name: "金瓯永固杯",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/9/98/%E9%87%91%E7%94%8C%E6%B0%B8%E5%9B%BA%E6%9D%AF.png",
+                imageUrl: "https://museumcheck.cn/images/taiyuan-museum-t1-v1.jpg",
                 description: "清代皇帝元旦开笔仪式专用礼器"
             }
         ]
@@ -133,21 +133,21 @@ function getDefaultMuseumData() {
 const defaultDistractors = [
     {
         name: "后母戊鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Houmuwu_Ding.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg/600px-Houmuwu_Ding.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
     },
     {
         name: "大克鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Da_Ke_ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-t2-v1.jpg",
         description: "西周晚期青铜器，铭文290字",
         museumId: "shanghai-museum",
         museumName: "上海博物馆"
     },
     {
         name: "元代景德镇窑青花凤首扁壶",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/65/%E6%99%AF%E5%BE%B7%E9%95%87%E7%AA%91%E9%9D%92%E8%8A%B1%E5%87%A4%E9%A6%96%E6%89%81%E5%A3%B609124.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-t1-v1.jpg",
         description: "元代青花瓷代表作",
         museumId: "beijing-capital-museum",
         museumName: "首都博物馆"

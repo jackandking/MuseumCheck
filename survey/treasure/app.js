@@ -130,21 +130,21 @@ function getDefaultMuseumData() {
     return {
         id: "beijing-capital-museum",
         name: "首都博物馆",
-        image: "https://upload.wikimedia.org/wikipedia/commons/3/36/Capital_Museum_in_Beijing.jpg",
+        image: "https://museumcheck.cn/images/xinjiang-museum-t1-v1.jpg",
         collections: [
             {
                 name: "元代景德镇窑青花凤首扁壶",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/6/65/%E6%99%AF%E5%BE%B7%E9%95%87%E7%AA%91%E9%9D%92%E8%8A%B1%E5%87%A4%E9%A6%96%E6%89%81%E5%A3%B609124.jpg",
+                imageUrl: "https://museumcheck.cn/images/henan-museum-t1-v1.jpg",
                 description: "元代青花瓷代表作"
             },
             {
                 name: "堇鼎",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/c/c3/Western_Zhou_Bronze_Jin_Ding_%289890625245%29.jpg",
+                imageUrl: "https://museumcheck.cn/images/jingdezhen-museum-photo-v1.jpg",
                 description: "西周早期青铜器"
             },
             {
                 name: "伯矩鬲",
-                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/2/28/%E4%BC%AF%E7%9F%A9%E9%AC%B2.jpg",
+                imageUrl: "https://museumcheck.cn/images/shanghai-museum-t4-v1.jpg",
                 description: "西周初期青铜器"
             }
         ]
@@ -157,21 +157,21 @@ function getDefaultMuseumData() {
 const defaultDistractors = [
     {
         name: "《清明上河图》",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/43/Along_the_River_During_the_Qingming_Festival_%28detail_of_original%29.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg",
         description: "北宋画家张择端作品，中国十大传世名画之一",
         museumId: "forbidden-city",
         museumName: "故宫博物院"
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Houmuwu_Ding.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg/600px-Houmuwu_Ding.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
     },
     {
         name: "大克鼎",
-        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/7/70/Da_Ke_ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/henan-museum-t2-v1.jpg",
         description: "西周晚期青铜器，铭文290字",
         museumId: "shanghai-museum",
         museumName: "上海博物馆"
