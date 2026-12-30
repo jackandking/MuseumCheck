@@ -43,7 +43,7 @@ const surveyConfig = {
 const FALLBACK_IMAGE = 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">' +
     '<rect fill="#f0f0f0" width="100" height="100"/>' +
-    '<text x="50" y="50" text-anchor="middle" dy=".3em" fill="#999" font-size="12">图片加载失败</text>' +
+    '<text x="50" y="50" text-anchor="middle" dy=".3em" fill="#999" font-size="12">文物图片</text>' +
     '</svg>'
 );
 
@@ -129,7 +129,7 @@ function getDefaultMuseumData() {
     return {
     "id": "tianjin-museum",
     "name": "天津博物馆",
-    "image": "https://museumcheck.cn/images/national-museum-t5-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png",
+    "image": "https://museumcheck.cn/images/national-museum-t5-v1.jpg",
     "collections": [
         {
             "name": "西周太保鼎",
@@ -153,12 +153,12 @@ function getDefaultMuseumData() {
         },
         {
             "name": "泥人张彩塑",
-            "imageUrl": "https://museumcheck.cn/images/national-museum-t3-v1.jpg/960px-%E6%B3%A5%E4%BA%BA%E5%BC%B5%E6%B8%85%E4%BB%A3%E4%BA%BA%E7%89%A9%E6%B3%A5%E5%83%8F.jpg",
+            "imageUrl": "https://museumcheck.cn/images/national-museum-t3-v1.jpg",
             "description": "天津非遗代表作，第一代泥人张张明山能边看戏边在袖中捏出演员肖像，技艺出神入化。"
         },
         {
             "name": "杨柳青木版年画",
-            "imageUrl": "https://museumcheck.cn/images/henan-museum-t3-v1.jpg/960px-%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg",
+            "imageUrl": "https://museumcheck.cn/images/henan-museum-t3-v1.jpg",
             "description": "400年历史的天津特色年画，先刻版印轮廓再手工上色，最经典的胖娃娃抱鲤鱼寓意年年有余。"
         }
     ]
@@ -178,7 +178,7 @@ const defaultDistractors = [
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"

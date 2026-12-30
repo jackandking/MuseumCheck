@@ -32,28 +32,28 @@ const QUIZ_QUESTIONS = [
         name: '后母戊鼎',
         type: '鼎',
         museum: '中国国家博物馆',
-        image: 'https://museumcheck.cn/images/hubei-museum-t4-v1.jpg/960px-%E5%90%8E%E6%AF%8D%E6%88%8A%E9%BC%8E.png',
+        image: 'https://museumcheck.cn/images/hubei-museum-t4-v1.jpg',
         tip: '世界上最重的青铜器（832公斤），商代铸造，是母亲的纪念礼器'
     },
     {
         name: '大克鼎',
         type: '鼎',
         museum: '上海博物馆',
-        image: 'https://museumcheck.cn/images/hubei-museum-t4-v1.jpg/960px-Da_Ke_ding.jpg',
+        image: 'https://museumcheck.cn/images/hubei-museum-t4-v1.jpg',
         tip: '西周青铜重器，内刻290字铭文，"海内三宝"之一'
     },
     {
         name: '大盂鼎',
         type: '鼎',
         museum: '中国国家博物馆',
-        image: 'https://museumcheck.cn/images/shaanxi-history-t3-v1.jpg/960px-Da_Yu_ding.jpg',
+        image: 'https://museumcheck.cn/images/shaanxi-history-t3-v1.jpg',
         tip: '西周青铜器，291字铭文记录周康王赏赐贵族盂的故事'
     },
     {
         name: '西周太保鼎',
         type: '鼎',
         museum: '天津博物馆',
-        image: 'https://museumcheck.cn/images/national-museum-t5-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png',
+        image: 'https://museumcheck.cn/images/national-museum-t5-v1.jpg',
         tip: '"梁山七器"中唯一留在中国的四足方鼎'
     },
     {
@@ -67,56 +67,56 @@ const QUIZ_QUESTIONS = [
         name: '曾侯乙尊盘（尊）',
         type: '尊',
         museum: '湖北省博物馆',
-        image: 'https://museumcheck.cn/images/shanghai-museum-photo-v1.jpg/960px-%E6%9B%BE%E4%BE%AF%E4%B9%99%E9%9D%92%E9%93%9C%E5%B0%8A%E7%9B%98%EF%BC%8C2015-04-06_01.jpg',
+        image: 'https://museumcheck.cn/images/shanghai-museum-photo-v1.jpg',
         tip: '上面的酒壶部分，失蜡法铸造的青铜巅峰之作'
     },
     {
         name: '鎏金舞马衔杯纹银壶',
         type: '壶',
         museum: '陕西历史博物馆',
-        image: 'https://museumcheck.cn/images/hubei-museum-t1-v1.jpg/960px-Tang_Gold_and_Silver_Flask_with_Dancing_Horse_%289949851325%29.jpg',
+        image: 'https://museumcheck.cn/images/hubei-museum-t1-v1.jpg',
         tip: '唐代银壶，刻有舞马叼杯祝寿图案，形似游牧民族皮囊壶'
     },
     {
         name: '青釉提梁倒注壶',
         type: '壶',
         museum: '陕西历史博物馆',
-        image: 'https://museumcheck.cn/images/shaanxi-history-t2-v1.jpg/960px-%E9%9D%92%E9%87%89%E6%8F%90%E6%A2%81%E5%80%92%E6%B3%A8%E7%93%B7%E5%A3%B6_20140502.JPG',
+        image: 'https://museumcheck.cn/images/shaanxi-history-t2-v1.jpg',
         tip: '从底部灌水正放不漏的900年"黑科技"，利用虹吸原理'
     },
     {
         name: '金瓯永固杯',
         type: '杯',
         museum: '故宫博物院',
-        image: 'https://museumcheck.cn/images/qinling-guisheyong-v1.jpg/960px-%E9%87%91%E7%93%AF%E6%B0%B8%E5%9B%BA%E6%9D%AF_%E6%95%85%E5%AE%AB%E7%8F%8D%E5%AE%9D%E9%A6%86.jpg',
+        image: 'https://museumcheck.cn/images/qinling-guisheyong-v1.jpg',
         tip: '乾隆皇帝元旦喝"屠苏酒"的黄金杯，三只象鼻做杯脚'
     },
     {
         name: '兽首玛瑙杯',
         type: '杯',
         museum: '陕西历史博物馆',
-        image: 'https://museumcheck.cn/images/shaanxi-history-t3-v1.jpg/960px-%E5%94%90-%E7%8E%9B%E7%91%99%E5%85%BD%E9%A6%96%E6%9D%AF.jpg',
+        image: 'https://museumcheck.cn/images/shaanxi-history-t3-v1.jpg',
         tip: '唐代来通杯，整块红色缠丝玛瑙雕成，禁止出境展览'
     },
     {
         name: '元青花四爱图梅瓶',
         type: '瓶',
         museum: '湖北省博物馆',
-        image: 'https://museumcheck.cn/images/taiyuan-museum-t2-v1.jpg/960px-%E5%85%83%E9%9D%92%E8%8A%B1%E5%9B%9B%E7%88%B1%E5%9B%BE%E6%A2%85%E7%93%B6.jpg',
+        image: 'https://museumcheck.cn/images/taiyuan-museum-t2-v1.jpg',
         tip: '元代极品青花瓷，画王羲之爱兰、陶渊明爱菊等四爱图'
     },
     {
         name: '曾侯乙编钟',
         type: '钟',
         museum: '湖北省博物馆',
-        image: 'https://museumcheck.cn/images/hubei-museum-photo-v1.jpg/960px-Bianzhong_of_Marquis_Yi_of_Zeng_Wuhan.jpg',
+        image: 'https://museumcheck.cn/images/hubei-museum-photo-v1.jpg',
         tip: '65件编钟共2.5吨，每钟能敲出两个音，2400年前的交响乐团'
     },
     {
         name: '晋侯稣编钟',
         type: '钟',
         museum: '上海博物馆',
-        image: 'https://museumcheck.cn/images/national-museum-t3-v1.jpg/960px-Bells_of_Marquis_Su_of_Jin.jpg',
+        image: 'https://museumcheck.cn/images/national-museum-t3-v1.jpg',
         tip: '西周16件编钟，刻有355字最长铭文'
     },
     {
@@ -130,7 +130,7 @@ const QUIZ_QUESTIONS = [
         name: '商鞅方升',
         type: '量器',
         museum: '上海博物馆',
-        image: 'https://museumcheck.cn/images/suzhou-museum-photo-v1.jpg/960px-%E5%95%86%E9%9E%85%E6%96%B9%E5%8D%87_163919.jpg',
+        image: 'https://museumcheck.cn/images/suzhou-museum-photo-v1.jpg',
         tip: '秦国标准量杯，商鞅变法统一度量衡的实物证据'
     }
 ];

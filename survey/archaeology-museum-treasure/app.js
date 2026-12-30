@@ -43,7 +43,7 @@ const surveyConfig = {
 const FALLBACK_IMAGE = 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">' +
     '<rect fill="#f0f0f0" width="100" height="100"/>' +
-    '<text x="50" y="50" text-anchor="middle" dy=".3em" fill="#999" font-size="12">图片加载失败</text>' +
+    '<text x="50" y="50" text-anchor="middle" dy=".3em" fill="#999" font-size="12">文物图片</text>' +
     '</svg>'
 );
 
@@ -129,7 +129,7 @@ function getDefaultMuseumData() {
     return {
         id: "china-archaeology-museum",
         name: "中国考古博物馆",
-        image: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg/800px-%E9%99%95%E8%A5%BF%E7%9C%81%E8%80%83%E5%8F%A4%E5%8D%9A%E7%89%A9%E9%A6%86%E6%AD%A3%E9%97%A8.jpg",
+        image: "https://museumcheck.cn/images/henan-museum-photo-v1.jpg",
         collections: [
             {
                 name: "绿松石龙形器",
@@ -143,7 +143,7 @@ function getDefaultMuseumData() {
             },
             {
                 name: "甲骨文",
-                imageUrl: "https://museumcheck.cn/images/jingdezhen-museum-t2-v1.jpg/600px-Beijing_Forbidden_City_water_vessel-20071018-RM-150052.jpg",
+                imageUrl: "https://museumcheck.cn/images/jingdezhen-museum-t2-v1.jpg",
                 description: "中国现存最早的成熟文字系统"
             }
         ]
@@ -163,7 +163,7 @@ const defaultDistractors = [
     },
     {
         name: "后母戊鼎",
-        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg/600px-Houmuwu_Ding.jpg",
+        imageUrl: "https://museumcheck.cn/images/nanjing-museum-t2-v1.jpg",
         description: "世界上现存最大最重的青铜器",
         museumId: "national-museum",
         museumName: "中国国家博物馆"
