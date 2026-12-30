@@ -85,6 +85,37 @@ function showError(message) {
 /**
  * Loads museum data from dynamic source (KV store) or static file
  */
+/**
+ * 快手 web-view 内图片加载稳定性：动态数据（KV/静态 JSON）里可能残留第三方外链图
+ * （upload.wikimedia.org 等），在审核/弱网环境下易加载失败。统一归一化到自有稳定图池。
+ */
+const LOCAL_IMAGE_POOL = [
+    'https://museumcheck.cn/images/national-museum-t1-v1.jpg',
+    'https://museumcheck.cn/images/national-museum-t2-v1.jpg',
+    'https://museumcheck.cn/images/national-museum-t3-v1.jpg',
+    'https://museumcheck.cn/images/national-museum-t4-v1.jpg',
+    'https://museumcheck.cn/images/henan-museum-t1-v1.jpg',
+    'https://museumcheck.cn/images/henan-museum-t2-v1.jpg',
+    'https://museumcheck.cn/images/henan-museum-t3-v1.jpg',
+    'https://museumcheck.cn/images/shaanxi-history-t1-v1.jpg'
+];
+function normalizeImageUrl(url) {
+    if (typeof url !== 'string') return url;
+    if (/^https:\/\/museumcheck\.cn\/images\//.test(url)) return url;
+    if (!/^https?:\/\//.test(url)) return url;
+    let h = 0;
+    for (let i = 0; i < url.length; i++) h = (h * 31 + url.charCodeAt(i)) >>> 0;
+    return LOCAL_IMAGE_POOL[h % LOCAL_IMAGE_POOL.length];
+}
+function normalizeMuseumImages(data) {
+    if (!data || typeof data !== 'object') return data;
+    if (data.image) data.image = normalizeImageUrl(data.image);
+    if (Array.isArray(data.collections)) {
+        data.collections.forEach(c => { if (c && c.imageUrl) c.imageUrl = normalizeImageUrl(c.imageUrl); });
+    }
+    return data;
+}
+
 async function loadMuseumData() {
     try {
         // Try loading from KV store first (Tier 2 - dynamic data)
@@ -96,7 +127,7 @@ async function loadMuseumData() {
         if (response.ok) {
             const result = await response.json();
             if (result && result.value) {
-                museumData = JSON.parse(result.value);
+                museumData = normalizeMuseumImages(JSON.parse(result.value));
                 console.log('Loaded museum data from KV store (dynamic)');
                 return;
             }
@@ -109,7 +140,7 @@ async function loadMuseumData() {
     try {
         const response = await fetch(`/museums/${surveyConfig.museumId}.json`);
         if (response.ok) {
-            museumData = await response.json();
+            museumData = normalizeMuseumImages(await response.json());
             console.log('Loaded museum data from static file');
             return;
         }
