@@ -188,14 +188,19 @@ document.addEventListener('DOMContentLoaded', initializeApp);
  * Shows advertisement before displaying results
  */
 function showAd() {
-            if (!confirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？')) return;
-        if (typeof ks !== 'undefined' && ks.navigateTo) {
+            if (typeof window.ksAdConfirm === 'function') {
+              window.ksAdConfirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？', function () {
+if (typeof ks !== 'undefined' && ks.navigateTo) {
         ks.navigateTo({
             url: "/pages/rewardedWebview/rewardedWebview?target=survey/guess&flow=rewarded",
         });
     } else {
         console.warn('Mini-program navigation not available');
     }
+              });
+              return;
+            }
+            if (!confirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？')) return;
 }
 
 /**

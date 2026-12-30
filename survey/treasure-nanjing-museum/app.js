@@ -443,8 +443,9 @@ document.addEventListener('DOMContentLoaded', initializeApp);
  */
 function showAd() {
     trackFunnel('quiz_complete');
-            if (!confirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？')) return;
-        if (typeof ks !== 'undefined' && ks.navigateTo) {
+            if (typeof window.ksAdConfirm === 'function') {
+              window.ksAdConfirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？', function () {
+if (typeof ks !== 'undefined' && ks.navigateTo) {
         ks.navigateTo({
             url: "/pages/rewardedWebview/rewardedWebview?target=survey/archaeology-museum-treasure&flow=rewarded",
         });
@@ -453,6 +454,10 @@ function showAd() {
         console.warn('Mini-program navigation not available, showing results directly');
         showResultsDirectly();
     }
+              });
+              return;
+            }
+            if (!confirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？')) return;
 }
 
 /**

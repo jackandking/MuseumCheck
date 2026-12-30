@@ -456,8 +456,9 @@ document.addEventListener('DOMContentLoaded', initializeApp);
  * Shows advertisement before displaying results
  */
 function showAd() {
-            if (!confirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？')) return;
-        if (typeof ks !== 'undefined' && ks.navigateTo) {
+            if (typeof window.ksAdConfirm === 'function') {
+              window.ksAdConfirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？', function () {
+if (typeof ks !== 'undefined' && ks.navigateTo) {
         // museum 必须属于 target 自己的查询串（?museum=），不能是 rewardedWebview 的兄弟参数。
         // 否则 options.target 会退化成 survey/treasure，广告后 webview 落到默认的首都博物馆。
         const target = surveyConfig.museumId === 'beijing-capital-museum'
@@ -471,6 +472,10 @@ function showAd() {
         console.warn('Mini-program navigation not available, showing results directly');
         showResultsDirectly();
     }
+              });
+              return;
+            }
+            if (!confirm('接下来将播放一段广告，结束后即可查看测试结果，是否继续？')) return;
 }
 
 /**
