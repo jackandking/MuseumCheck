@@ -79,12 +79,39 @@ function showError(message) {
 /**
  * Loads museums data from various sources
  */
+// 快手 web-view 内图片加载稳定性：元数据里含第三方外链图（upload.wikimedia.org 等），
+// 在审核/弱网环境下易加载失败，统一归一化到自有稳定图池。
+const LOCAL_IMAGE_POOL = [
+    'https://museumcheck.cn/images/forbidden-city-photo-v1.jpg',
+    'https://museumcheck.cn/images/national-museum-photo-v1.jpg',
+    'https://museumcheck.cn/images/shanghai-museum-photo-v1.jpg',
+    'https://museumcheck.cn/images/qinling-museum-photo-v1.jpg',
+    'https://museumcheck.cn/images/nanjing-museum-photo-v1.jpg',
+    'https://museumcheck.cn/images/hubei-museum-photo-v1.jpg',
+    'https://museumcheck.cn/images/shaanxi-history-photo-v1.jpg',
+    'https://museumcheck.cn/images/beijing-capital-museum-photo-v1.jpg'
+];
+function normalizeImageUrl(url) {
+    if (typeof url !== 'string' || !url) return url;
+    if (/^https:\/\/museumcheck\.cn\/images\//.test(url)) return url;
+    if (!/^https?:\/\//.test(url)) return url;
+    let h = 0;
+    for (let i = 0; i < url.length; i++) h = (h * 31 + url.charCodeAt(i)) >>> 0;
+    return LOCAL_IMAGE_POOL[h % LOCAL_IMAGE_POOL.length];
+}
+function normalizeMuseumsImages(list) {
+    return (list || []).map(m => {
+        if (m && m.image) m.image = normalizeImageUrl(m.image);
+        return m;
+    });
+}
+
 async function loadMuseumsData() {
     // Try to fetch museums metadata from JSON endpoint (primary source)
     try {
         const response = await fetch('../../data/museums-meta.json');
         if (response.ok) {
-            allMuseums = (await response.json()).filter(m => m && m.id && m.name);
+            allMuseums = normalizeMuseumsImages((await response.json()).filter(m => m && m.id && m.name));
             console.log('Loaded museums from museums-meta.json:', allMuseums.length);
             return;
         }
@@ -94,7 +121,7 @@ async function loadMuseumsData() {
     
     // Try legacy MUSEUMS_META global (backward compatibility)
     if (typeof window !== 'undefined' && window.MUSEUMS_META && Array.isArray(window.MUSEUMS_META)) {
-        allMuseums = window.MUSEUMS_META.filter(m => m && m.id && m.name);
+        allMuseums = normalizeMuseumsImages(window.MUSEUMS_META.filter(m => m && m.id && m.name));
         console.log('Loaded museums from MUSEUMS_META global:', allMuseums.length);
         return;
     }
