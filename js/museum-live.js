@@ -286,7 +286,11 @@
       body.appendChild(text);
       if (item.event === 'poster' && item.posterId) {
         const poster = state.posterById[item.posterId];
-        if (poster && poster.imageUrl) {
+        // 快手 web-view 内不展示历史成就海报图片（烧录了「扫码体验更多」二维码，命中第三方引流）
+        const isKS = (typeof window.ks !== 'undefined' && !!window.ks.navigateTo)
+          || /kwai|kuaishou/i.test(navigator.userAgent || '')
+          || (window.location.search || '').indexOf('affiliate=KS') !== -1;
+        if (poster && poster.imageUrl && !isKS) {
           const link = document.createElement('a');
           link.className = 'poster-card';
           link.href = poster.imageUrl;

@@ -1,6 +1,17 @@
 (function(){
   'use strict';
 
+  // 快手小程序 web-view 内不展示历史成就海报图片：历史海报烧录了「扫码体验更多」二维码，
+  // 命中【第三方引流】二维码条款；仅保留标题/署名文字信息，避免空页面。
+  function isKSWebView() {
+    try {
+      var ua = (navigator.userAgent || '').toLowerCase();
+      return (typeof window.ks !== 'undefined' && !!window.ks.navigateTo)
+        || ua.indexOf('kwai') !== -1 || ua.indexOf('kuaishou') !== -1
+        || (window.location.search || '').indexOf('affiliate=KS') !== -1;
+    } catch (e) { return false; }
+  }
+
   // Normalize database/API rows to the internal poster format
   function normalizeRow(r){
     if(!r) return null;
@@ -107,12 +118,14 @@
         card.appendChild(deleteBtn);
       }
       
-      const img=document.createElement('img');
-      img.src=poster.imageUrl;
-      img.alt=poster.title||'成就海报';
-      img.loading='lazy';
-      img.onerror=()=>{ img.style.filter='grayscale(100%)'; img.alt = img.alt + '（加载失败）'; };
-      card.appendChild(img);
+      if (!isKSWebView()) {
+        const img=document.createElement('img');
+        img.src=poster.imageUrl;
+        img.alt=poster.title||'成就海报';
+        img.loading='lazy';
+        img.onerror=()=>{ img.style.filter='grayscale(100%)'; img.alt = img.alt + '（加载失败）'; };
+        card.appendChild(img);
+      }
       if(poster.title){
         const title=document.createElement('div');
         title.style.fontWeight='bold';
