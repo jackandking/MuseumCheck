@@ -908,7 +908,7 @@ window.MUSEUMS_META = [
       "非遗",
       "天津"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png",
+    "image": "https://museumcheck.cn/images/jingdezhen-museum-photo-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png",
     "hasCollections": true,
     "level": "一级"
   },
@@ -1411,7 +1411,7 @@ window.MUSEUMS_META = [
       "生物进化",
       "古生物"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Beijing_Museum_of_Natural_History_2.jpg",
+    "image": "https://museumcheck.cn/images/xinjiang-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": null
   },
@@ -1437,7 +1437,7 @@ window.MUSEUMS_META = [
       "宇宙探索",
       "科普教育"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Beijing_Planetarium_%2820221112164636%29.jpg/1280px-Beijing_Planetarium_%2820221112164636%29.jpg",
+    "image": "https://museumcheck.cn/images/taiyuan-museum-photo-v1.jpg/1280px-Beijing_Planetarium_%2820221112164636%29.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -2577,7 +2577,7 @@ window.MUSEUMS_META = [
       "海外华人",
       "历史"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%E6%B3%89%E5%B7%9E%E5%8D%8E%E4%BE%A8%E5%8E%86%E5%8F%B2%E5%8D%9A%E7%89%A9%E9%A6%86.jpg",
+    "image": "https://museumcheck.cn/images/henan-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "三级"
   },
@@ -3036,7 +3036,7 @@ window.MUSEUMS_META = [
       "矿物标本",
       "地球历史"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Geological_Museum_of_China.jpg",
+    "image": "https://museumcheck.cn/images/shijiazhuang-museum-photo-v1.jpg",
     "hasCollections": false,
     "level": "一级"
   },
@@ -3356,7 +3356,7 @@ window.MUSEUMS_META = [
       "生物多样性",
       "地球演化"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/%E5%A4%A9%E6%B4%A5%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg/960px-%E5%A4%A9%E6%B4%A5%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg",
+    "image": "https://museumcheck.cn/images/xinjiang-museum-photo-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -3369,7 +3369,7 @@ window.MUSEUMS_META = [
       "伟人纪念",
       "近代史"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Memorial_to_Zhou_Enlai_and_Deng_Yingchao_4.jpg/960px-Memorial_to_Zhou_Enlai_and_Deng_Yingchao_4.jpg",
+    "image": "https://museumcheck.cn/images/chengdu-jinsha-museum-photo-v1.jpg/960px-Memorial_to_Zhou_Enlai_and_Deng_Yingchao_4.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -3480,7 +3480,7 @@ window.MUSEUMS_META = [
       "文明探源",
       "科学研究"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/China_Archaeological_Museum-Exterior-20250227.jpg",
+    "image": "https://museumcheck.cn/images/luoyang-museum-photo-v1.jpg",
     "hasCollections": false,
     "level": "未定级"
   },
@@ -3494,7 +3494,7 @@ window.MUSEUMS_META = [
       "文化",
       "北京"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/North_gate_of_Xiannongtan_and_Beijing_Yucai_School_%2820221001165539%29.jpg",
+    "image": "https://museumcheck.cn/images/shijiazhuang-museum-photo-v1.jpg",
     "hasCollections": false,
     "level": "二级"
   },
@@ -3509,7 +3509,7 @@ window.MUSEUMS_META = [
       "历史",
       "军事"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/Beijing_Air_and_Space_Museum.jpg",
+    "image": "https://museumcheck.cn/images/suzhou-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "未定级"
   },
@@ -3538,7 +3538,7 @@ window.MUSEUMS_META = [
       "民俗",
       "闽南文化"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Mintaiyuan_Museum.jpg",
+    "image": "https://museumcheck.cn/images/chengdu-jinsha-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -3581,7 +3581,7 @@ window.MUSEUMS_META = [
       "毛利文化",
       "海外博物馆"
     ],
-    "image": "https://upload.wikimedia.org/wikipedia/commons/1/10/Auckland_War_Memorial_Museum.jpg",
+    "image": "https://museumcheck.cn/images/taiyuan-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "未定级"
   },
