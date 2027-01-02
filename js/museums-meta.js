@@ -908,7 +908,7 @@ window.MUSEUMS_META = [
       "非遗",
       "天津"
     ],
-    "image": "https://museumcheck.cn/images/jingdezhen-museum-photo-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86.png",
+    "image": "https://museumcheck.cn/images/jingdezhen-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -1437,7 +1437,7 @@ window.MUSEUMS_META = [
       "宇宙探索",
       "科普教育"
     ],
-    "image": "https://museumcheck.cn/images/taiyuan-museum-photo-v1.jpg/1280px-Beijing_Planetarium_%2820221112164636%29.jpg",
+    "image": "https://museumcheck.cn/images/taiyuan-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -3356,7 +3356,7 @@ window.MUSEUMS_META = [
       "生物多样性",
       "地球演化"
     ],
-    "image": "https://museumcheck.cn/images/xinjiang-museum-photo-v1.jpg/960px-%E5%A4%A9%E6%B4%A5%E8%87%AA%E7%84%B6%E5%8D%9A%E7%89%A9%E9%A6%86_-_panoramio.jpg",
+    "image": "https://museumcheck.cn/images/xinjiang-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "一级"
   },
@@ -3369,7 +3369,7 @@ window.MUSEUMS_META = [
       "伟人纪念",
       "近代史"
     ],
-    "image": "https://museumcheck.cn/images/chengdu-jinsha-museum-photo-v1.jpg/960px-Memorial_to_Zhou_Enlai_and_Deng_Yingchao_4.jpg",
+    "image": "https://museumcheck.cn/images/chengdu-jinsha-museum-photo-v1.jpg",
     "hasCollections": true,
     "level": "一级"
   },
